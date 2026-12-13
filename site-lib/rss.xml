@@ -1,0 +1,263 @@
+<?xml version="1.0" encoding="UTF-8"?><rss xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:atom="http://www.w3.org/2005/Atom" version="2.0"><channel><title><![CDATA[Aamen]]></title><description><![CDATA[Obsidian digital garden]]></description><link>http://github.com/dylang/node-rss</link><image><url>site-lib/media/favicon.png</url><title>Aamen</title><link></link></image><generator>Webpage HTML Export plugin for Obsidian</generator><lastBuildDate>Sun, 13 Dec 2026 19:17:50 GMT</lastBuildDate><atom:link href="site-lib/rss.xml" rel="self" type="application/rss+xml"/><pubDate>Sun, 13 Dec 2026 19:17:39 GMT</pubDate><ttl>60</ttl><dc:creator></dc:creator><item><title><![CDATA[Lecture 9 , 10]]></title><description><![CDATA["اللهم إني أسألك فهم النبيين، وحفظ المرسلين، والملائكة المقربين، اللهم اجعل ألسنتنا عامرة بذكرك، وقلوبنا بخشيتك، إنك على كل شيء قدير"Satisfiability (SAT) asks whether there is at least one possible assignment of truth values to the propositional variables that makes an entire logical formula TRUE.A truth assignment means giving each variable one of two values:
+T = True
+F = False The most important idea is: A formula is SAT if at least ONE truth assignment makes it TRUE.
+For example:This formula is TRUE if at least one of or is TRUE. Consider:The formula is SAT because three possible assignments make it TRUE. Notice that we do not need every assignment to work. One is sufficient كافٍ.Consider:We need to make the entire expression TRUE.Step 1: Examine the negation.For a negation to be TRUE, its original variable must be FALSE. Therefore:Step 2: Examine the OR expression.Since , we need:Therefore:Step 3: Substitute both values.SAT
+The satisfying assignment is:This is the same procedure you can use whenever you are asked to determine whether a formula is satisfiable without constructing a complete truth table.Now consider:We need all three parts to be TRUE because they are connected using AND.Step 1: To make TRUE:Step 2: To make TRUE:Step 3: Substitute:The formula cannot be TRUE under these conditions. UNSATThere is no satisfying assignment. The important reasoning is that satisfying the two negations forces both variables to FALSE, which makes the first expression FALSE.These terms describe different properties of logical formulas.Let's understand the distinction (فرق).Tautology
+A formula that cannot become FALSE, regardless of the truth values assigned to its variables. For example:If , the first part is TRUE. If , the second part is TRUE.
+Therefore, the formula is always TRUE.Contingency
+A formula that can be TRUE or FALSE depending on the assignment. For example:It is TRUE when both variables are TRUE, but FALSE for the other assignments.Contradiction
+A formula that is always FALSE. For example:A variable cannot simultaneously be TRUE and FALSE.The lecture establishes:Why? If is always TRUE, its negation is always FALSE. Therefore, the negation has no satisfying assignment.Remember: SAT does not mean tautology.
+Every tautology is SAT, but not every SAT formula is a tautology — a contingency is SAT too.
+An argument has two parts:
+Premises: statements assumed to be TRUE.
+Conclusion: the statement that should follow from them.
+An argument is INVALID if there is even one situation where all premises are TRUE but the conclusion is FALSE. That situation is a counterexample.An argument is VALID if no counterexample exists.Instead of testing the argument directly, construct a new formula:This is called the test formula.Why negate the conclusion?
+Because we are deliberately عمدًا trying to create the situation that would make the argument invalid: All premises TRUE.
+Conclusion FALSE. Important
+If this situation is possible -&gt; The test Formula is SAT -&gt;the argument is invalid.
+If it is impossible -&gt; The test Formula is UNSAT -&gt; the argument is valid.
+The decision rule is:Be careful: SAT and UNSAT describe the test formula, whereas بينما VALID and INVALID describe the argument.Given:
+Premises:Conclusion:We want to determine whether the argument is valid.Step 1: Construct the test formula.
+Take the conjunction of the premises and the negation of the conclusion:Step 2: Determine the required values.
+From :From :Now evaluate the implication:An implication is FALSE when its antecedent سابق is TRUE and its consequent ناتج is FALSE. Therefore:Step 3: Evaluate the entire formula.No assignment makes all three components TRUE, so the test formula is UNSAT. The argument is VALID.Consider the argument:
+If it rained, the street is wet.
+The street is wet.
+Therefore, it rained.
+In symbols:
+Premises:Conclusion:This pattern is called affirming the consequent. Notice the direction: the implication runs from to , yet the argument reasons back from to , as if the arrow could be reversed. We now test whether that reversal is legitimate.Step 1: Construct the test formula.
+Conjoin the premises with the negation of the conclusion:The argument is valid exactly when this formula admits no satisfying assignment.Step 2: Seek a satisfying assignment.
+Because we are trying to break the argument, we set the conclusion FALSE:The second premise must stay TRUE:Step 3: Evaluate the implication, then the whole formula.An implication whose antecedent is FALSE is automatically TRUE, so the first premise survives. Evaluating each conjunct in turn:The assignment satisfies every conjunct:Both premises are TRUE while the conclusion is FALSE — exactly the situation that refutes an argument. Hence the test formula is SAT, and the argument is INVALID.Important
+This is a crucial logical distinction: knowing that implies , and that is TRUE, does not establish that is TRUE. The street may be wet for some other reason — rain is sufficient, but it is not the only possible cause. A TRUE consequent confirms nothing about its antecedent.
+The lecture gives this argument:
+The meeting is either online or in the lab.
+The meeting is not online.
+Therefore, the meeting is in the lab.
+Let:
+: The meeting is online.
+: The meeting is in the lab.
+Premises: Conclusion: Construct the test formula: From : From : Therefore: The complete conjunction cannot be TRUE. Thus, the test formula is UNSAT and the argument is VALID.
+Conjunctive Normal Form (CNF) is a standard way of writing a propositional formula:
+CNF is an AND of OR-clauses
+A formula is in CNF when it is an AND of clauses, and each clause is an OR of literals.
+Two building blocks come first.
+Literal — a variable or its negation:Clause — an OR of one or more literals:A single literal also counts as a clause.CNF structureHere the whole formula is a conjunction (AND) of two clauses:
+Clause 1: Clause 2: CNF is an AND of OR-clauses (AND on the outside, OR on the inside). Do not confuse it with an OR of AND-expressions, which is a different form.
+Goal: rewrite any formula as an AND of OR-clauses. Four steps, each tied to one rule: Eliminate implications and biconditionals. Push negations inward using De Morgan's Laws and double negation. Distribute OR over AND. This is the step that creates separate clauses. Simplify where appropriate. Step 3 does the real work: it turns one OR-of-AND into several OR-clauses, which is exactly the CNF shape.Convert to CNF.The two clauses are and . Notice that appears in both: distribution pairs it with each part of the conjunction.Convert to CNF.The second clause contains , which is always TRUE. It is therefore a tautology and drops out, leaving:The unsimplified and simplified forms are both valid CNF; simplification is optional.Convert to CNF.Four clauses: , , , .The key skill is recognizing when De Morgan's Law is needed and when OR must be distributed over AND.Now that we know how to represent formulas as CNF clauses, we can introduce Resolution. Resolution is a rule of inference used to derive a new clause from two existing clauses.Suppose we have:We can derive:The variable and its negation are called complementary literals. The derived clause is called the resolvent.Consider:We know both clauses must be TRUE. There are two possibilities for :
+If is TRUE, the first clause is already TRUE. However, the second clause requires to be TRUE.
+If is FALSE, the second clause is already TRUE. However, the first clause requires to be TRUE.
+In either case, at least one of or must be TRUE. Therefore:This is the resolvent.We must find complementary literals in two different clauses. Valid:Resolvent:Invalid application:There is no complementary pair involving . Both clauses contain , so we cannot resolve them on .Important: We do not simply delete matching literals. We eliminate a complementary pair, such as and .A unit clause contains exactly one literal. Examples:Consider:Resolving on :Why? The complementary pair is eliminated, leaving only .
+The lecture connects Unit Resolution to Disjunctive Syllogism (DS).Given:Resolve using and . Remove the complementary pair:Given:We want to derive .Step 1: Resolve and using .Step 2: Resolve and using .Therefore:We derived the required clause using two Resolution steps.The Resolution Rule is one inference step.
+Resolution Refutation is a complete proof strategy that repeatedly applies the Resolution Rule to derive a contradiction.The objective is to derive the empty clause:The empty clause represents FALSE. Why is it useful?
+If we derive the empty clause, we have demonstrated that the original set of clauses cannot all be TRUE simultaneously. Therefore, the clause set is UNSAT.
+Procedure
+Start with a set of clauses in CNF.
+Apply Resolution to derive new clauses.
+Continue until the empty clause is obtained.
+Conclude that the original clause set is UNSAT.
+Example. Take the clauses and . They contain a complementary pair, so resolving them cancels both literals:Nothing is left, so the empty clause has been derived.Resolution refutation as a pipeline: Not deriving the empty clause in an incomplete attempt does NOT prove that the formula is SAT.
+You must either establish a satisfying assignment or complete the resolution search without finding a contradiction.
+Resolution Refutation can also test whether an argument is valid. The process is:
+Combine all premises with the NEGATION of the conclusion.
+Convert the resulting formula into CNF.
+Construct the clause set.
+Apply Resolution repeatedly.
+Interpret the result.
+Argument. From the premises , , and , prove the conclusion .Step 1: Negate the conclusion.Step 2: Convert the premises into CNF. Use :The third premise is already a unit clause.Step 3: Construct the clause set.Step 4: Apply Resolution.Result: Deriving the empty clause makes the set UNSAT, so the original argument is VALID.Variables. : the robot detects an obstacle · : the robot stops · : the robot alerts the operator.Argument. Premises: and , plus . Conclusion: .Step 1: Convert to CNF and negate the conclusion. Using :Step 2: Construct the clause set.Step 3: Apply Resolution.Result: The empty clause is derived, so the set is UNSAT and the argument is VALID.Variables. Let = the user is logged in, = the user is verified, = access is granted.Argument. From , , and , prove .Step 1: Convert to CNF and negate the conclusion.Step 2: Construct the clause set.Step 3: Apply Resolution.Result: The empty clause is derived, so the argument is VALID.The lecture also demonstrates:
+Premises:Conclusion:The test clause set is:No complementary pair can be used to derive the empty clause. The satisfying assignment is:This confirms that the test formula is SAT and the argument is INVALID.Lecture 9 summarizes five methods:
+All five methods rely on the same underlying definition: An argument is valid if no counterexample exists.
+Until now, we have mainly worked with Propositional Logic. However, Propositional Logic treats complete statements as individual units.
+For example:We can combine with other statements using logical connectives, but we cannot directly represent the internal structure of the statement. This is where Predicate Logic, also called First-Order Logic (FOL), becomes useful.Predicate Logic is a formal system used to represent:
+Objects.
+Properties of objects.
+Relationships between objects.
+Quantified statements about objects.
+Compare:
+Propositional Logic:The entire statement is represented by one variable.Predicate Logic:Now we can identify the property being expressed and the particular object possessing that property. This additional structure allows more detailed logical reasoning.These are fundamental components of Predicate Logic.A predicate expresses يُعبِّر عن a property of an object or a relationship between objects. Examples:Means Ali is a student.Means Ali likes Python. A predicate can describe one object or multiple objects.Arity means the number of arguments a predicate receives.A predicate with one argument is called unary. A predicate with two arguments is called binary.The order of arguments matters. For example:means Ali helps Mona. It is not automatically equivalent to:The direction of the relationship changes.A constant identifies a particular individual or object. Examples:
+ali
+mona
+python
+A variable represents an object from the chosen domain. Examples: Compare:This is a statement about a specific person.This depends on which object represents.An open formula contains at least one free variable. For example:We cannot determine its truth value until receives a value or becomes bound by a quantifier. A closed formula contains no free variables.
+For example:Or:In the second example, the variable is bound by the universal quantifier.The domain is the set of objects that variables may represent. With , the statement lets stand for Ali, Mona, or Omar — so the truth of a quantified statement depends on the domain.The same predicate can behave differently when the domain changes. Take :Key distinction: belonging to the domain does not mean satisfying the predicate.A predicate tells us WHAT property we are discussing. A quantifier tells us HOW MANY objects must satisfy that property.There are two main quantifiers."For every object in the domain." The quantified statement is TRUE only when holds for every value of :Example. Over , requires all three to have passed. A single counterexample is enough to make it FALSE:Since Omar fails, is F — Omar is the counterexample.
+The Existential Quantifier means: There exists at least one object in the domain.
+Notation:This means that at least one object must satisfy the predicate. Using the same domain:If Ali has passed, then:We only need one example that satisfies the predicate. Such an example is called a witness.These are translation clues, not automatic rules. In particular, words such as No and Not every require special treatment.This section is particularly important because the same English sentence can require different formulas depending on the domain.Consider: All students passed the exam.
+Define:There are two possible domain choices.Case 1: Domain = All Students
+Every object in the domain is already a student. Therefore:No additional condition is needed.Case 2: Domain = All People
+Now the domain includes students and non-students. We need to express:
+For every person, IF that person is a student, THEN that person passed. Define:The correct expression is:Consider:This means:
+For every person, if that person is a student, then that person studies Logic. Why not use AND?Because this incorrectly states that EVERY person in the domain is a student and studies Logic. The original statement only makes a claim about students.The lecture illustrates this using Ali, Mona and Omar, where Omar is not a student. The implication-based statement remains TRUE, while the AND-based statement becomes FALSE.Universal restrictionOnly objects satisfying are required to satisfy .Existential restrictionWe need one object that satisfies BOTH conditions.Consider:Some students study Logic.Domain: All people.We need at least one person who is BOTH:
+A student.
+Someone who studies Logic.
+Why not use implication?Because implication can be TRUE for someone who is not a student. For example, if Omar is not a student, then:So Omar could satisfy the implication even though he is not a student. That does not establish that some student studies Logic.Lecture 9 connects Predicate Logic with the traditional A/E/I/O categorical forms. Let:
+: x belongs to the subject class.
+: x belongs to the predicate class.
+Notice the pattern:
+Universal forms use implication.
+Existential forms use conjunction.
+Negative forms negate the predicate property, not membership in the subject class.
+For example:No students are doctors.This does not mean that students do not exist. The lecture also emphasizes the Boolean interpretation: A and E statements do not imply that any subject-class member exists.No programmer dislikes mathematics.Some students like Python.Every student who studies Logic passes the course.Some researchers are teachers but not programmers.Ali is a student and studies Logic.The last example uses a constant, so no quantifier is needed.Source: Lecture 9, PDF pages 60–83.The most important relationships from this lecture are:Important distinction: A SAT formula is not necessarily a valid argument. SAT/UNSAT classifies formulas; VALID/INVALID classifies arguments.Source: AI311_Lecture10.pdf (79 pages).Lecture 10 builds directly on the Predicate Logic concepts introduced in Lecture 9. The main difference is that we now work with more complicated expressions involving:
+Negation of quantified statements.
+Nested quantifiers.
+Multiple variables and relationships.
+Logical equivalences.
+Countermodels.
+Formal proofs using inference rules.
+Before proceeding, remember:An open formula whose truth depends on the value assigned to .The predicate holds for every object in the domain.The predicate holds for at least one object. Consider:
+: x is a student.
+: x passes.
+If the domain is all people:All students pass:Some students pass:These patterns will be essential throughout this lecture.This is one of the most important topics in Lecture 10. Negating a quantified statement means expressing the exact opposite of what the original statement claims.The most important rule is:When negating a quantifier, switch the quantifier and negate the expression within its scope.Consider:Meaning:Every object in the domain satisfies . What does its negation mean?It means that NOT every object satisfies . In other words, at least one object does not satisfy the predicate.Therefore:English interpretation:
+Original: Everyone passed.
+Negation: Someone did not pass.
+Notice that we changed:And we negated the predicate:Consider:Meaning:At least one object satisfies . Its negation means:There is no object that satisfies . Therefore:English interpretation:
+Original: Someone passed.
+Negation: Nobody passed.
+Equivalent expression: Everyone failed to pass.
+Here:And:Universal NegationNot everyone passed = Someone did not pass.Existential NegationNobody passed = Everyone failed to pass.Suppose the domain contains three students:Evaluate:This is FALSE because Omar did not pass. Therefore:Now evaluate:This is TRUE because Omar is an object that satisfies . Both expressions have the same truth value.Now consider another situation:Then:And:Also:This demonstrates the second equivalence.Now we apply the same rules to statements that contain conditions. Let:
+Domain: People.
+: x is a student.
+: x passes.
+Consider:Meaning:Every student passes. We want to negate this statement.Start with:Step 1: Quantifier NegationSwitch the universal quantifier to existential:Step 2: Material ImplicationRecall:Therefore:Step 3: De Morgan's LawStep 4: Double NegationMeaning:At least one student does not pass. Notice something important:The original statement says that all students pass. Its negation does not say that all students fail.It says that at least one student fails to pass.Original:Meaning:Some student passes. Negate it:Step 1: Quantifier NegationStep 2: De Morgan's LawStep 3: Material ImplicationRecall:Therefore:Meaning:No student passes.The lecture provides additional exercises.Example 1Original:Negation:Example 2Original:Negation:The negation of implication is:Therefore:Example 3Original:Negation:Negating the implication:Applying De Morgan's Law:The result says that there is at least one student who satisfies neither nor .Original:Negation:Another expression:Negation:General strategy: Continue simplifying until negations apply only to predicates.Source: Lecture 10, PDF pages 5–12.A nested quantified statement contains more than one quantifier, with one quantifier appearing inside the scope of another. For example:And:Both contain two quantifiers, but they do NOT mean the same thing. Understanding their order is essential.Suppose: represents students. represents books.
+: student has read book .
+Consider two statements.Statement 1: Every student has read at least one book.Interpretation:
+Choose any student.
+There must exist at least one book that this student has read.
+Different students can have read different books.Statement 2: There is a book that every student has read.Interpretation:
+Find one particular book.
+Every student must have read that same book.
+The difference is the identity of the book. In the first statement, the book may change from one student to another.In the second statement, one common book must work for everyone.The lecture illustrates this using a relation table. Suppose:Rows represent students, and columns represent books.Evaluate the first statement:We need every row to contain at least one TRUE.
+Ali has read Book A.
+Mona has read Book B.
+Omar has read Book C.
+Therefore:Evaluate the second statement:We need at least one column containing TRUE for every student.
+Book A: Not everyone read it.
+Book B: Not everyone read it.
+Book C: Not everyone read it.
+Therefore:The difference between the two expressionsEvery row needs at least one TRUE. The selected column can differ between rows.At least one column must contain TRUE in every row.Let:
+: Students.
+: Courses.
+: Student likes course .
+Every student likes at least one course:There is a course that every student likes:Again, the first allows different courses for different students, while the second requires one common course.Now both variables can range over the same domain. Suppose:
+Domain: All people.
+: Person loves person .
+Consider:Everyone loves someone. The person being loved may be different for each individual.Now:Someone is loved by everyone. The same individual must be loved by all people.The lecture also highlights that and may represent the same person unless an additional condition such as is specified.A relation table is a visual representation of a binary predicate. For example:Domain:The relation table is:Now evaluate the following expressions.1.Every row must contain at least one TRUE. Row 1 has no TRUE.Therefore, FALSE.2.At least one complete row must contain only TRUE. No row satisfies this.Therefore, FALSE.3.At least one cell must contain TRUE. Several cells do.Therefore, TRUE.4.Every cell must be TRUE. They are not.Therefore, FALSE.The lecture provides another example:
+Students: Ali, Mona, Omar.
+Courses: Logic, AI, Database.
+: Student likes course .
+Given:
+Ali likes Logic and AI.
+Mona likes AI.
+Omar likes Logic and Database.
+All unlisted pairs are FALSE.
+The table is:Now:Notice how changing the quantifier order changes what the table must satisfy.Source: Lecture 10, PDF pages 13–24.The negation rules we learned earlier also apply to nested quantifiers. The important difference is that we must switch EACH quantifier as we move the negation inward.For mixed quantifiers:The process is:
+Switch every quantifier: .
+Preserve the original variable order.
+Negate the expression inside the quantifiers.
+Continue simplifying until negation applies only to predicates.
+Original:Meaning:Every student has read every book. Negate:Step 1: Switch the first quantifier.Step 2: Switch the second quantifier.Meaning:There is a student who has not read at least one book. Only one student-book pair needs to be FALSE to disprove the original universal statement.Original:Negation:Switch the first quantifier:Switch the second quantifier:Meaning:There is a student who has not read ANY book. This is different from merely saying that the student has not read one particular book.Example 1Negation:Example 2Negation:Example 3Negation:Example 4Negation:Consider:Negate:Switch the quantifiers:Negate implication:Another example:Negate:Negating implication:The lecture also includes:Its negation is:Source: Lecture 10, PDF pages 25–31.This section introduces an important distinction between checking a statement and checking an argument.An interpretation specifies:
+The domain of discourse.
+The meaning of predicates.
+The meaning of constants.
+A statement is TRUE or FALSE under a particular interpretation. This is the Predicate Logic equivalent of assigning truth values to propositional variables.An argument is VALID if there is no interpretation under which:
+Every premise is TRUE.
+The conclusion is FALSE.
+In Predicate Logic, an interpretation that makes all premises TRUE and the conclusion FALSE is called a countermodel. Compare:One countermodel is sufficient to prove an argument INVALID.Given:Premise:Conclusion:We need to determine whether this argument is valid. Recall:
+Premise: Everyone has at least one related object.
+Conclusion: There is one object related to everyone.
+The premise does not necessarily guarantee the conclusion. Construct a countermodel.Let:Consider the following relation table:Check the premise:Every row contains at least one TRUE. Therefore, the premise is TRUE.Check the conclusion:We need at least one column containing only TRUE values. Every column contains at least one FALSE.Therefore, the conclusion is FALSE. We have constructed a countermodel, so the argument is INVALID.Given:Domain:Premises:Conclusion:We need to determine whether the conclusion follows. Construct this table:Check Premise 1:Because satisfies .Check Premise 2:Because satisfies .Check the conclusion:No individual satisfies both predicates. Therefore, the conclusion is FALSE.The argument is INVALID.The important idea: The individual satisfying the first existential statement does not have to be the same individual satisfying the second.This distinction will become especially important when studying existential quantifier inference.Source: Lecture 10, PDF pages 35–39.Lecture 10 expands translation beyond simple statements involving one variable. The most important challenge is identifying:
+The domain.
+The predicates.
+The argument order.
+The restrictions.
+The quantifier order.
+The scope of each quantifier.
+The lecture recommends this sequence:
+Identify the domain(s) of discourse.
+Define the predicates and their argument order.
+Identify required domain restrictions.
+Determine the quantifiers, their order, and scope.
+Translate the logical relationships using appropriate connectives.
+Read the formula back into English to verify its meaning.
+This order is useful because translation errors often happen when we write quantifiers before understanding what the variables represent.Suppose:
+: Students.
+: Courses.
+: Student studies course .
+Because the domains are separate, the expressions do not require additional student/course restrictions.Every student studies at least one course:Some student studies every course:There is a course that every student studies:The order of the quantifiers tells us which object is selected first and what must hold afterward.Now suppose both variables range over one shared domain:We need to distinguish students from courses. Define:
+: x is a student.
+: y is a course.
+: x studies y.
+Every student studies at least one course.Start with:But now could represent a course, and could represent a student. We must add restrictions.For every , IF is a student, then there exists a such that is a course AND studies .Notice the two different connectives:
+Universal restriction: implication.
+Existential restriction: conjunction.
+Some student studies every course.The existential quantifier requires to be a student. The universal quantifier requires every course to be studied by that student.There is a course that every student studies.Here, the selected object must be a course, and every student must study that same course.Let:
+: x is a student.
+: x studies Logic.
+: x passes.
+Every student who studies Logic passes.Both conditions must hold before the conclusion is required.Every student passes only if they study Logic.Notice that the direction has changed. In the first expression, studying Logic is part of the condition for passing.In the second, passing is the condition that requires studying Logic. The lecture highlights the importance of distinguishing necessary and sufficient conditions.Let:
+: student.
+: studies AI.
+: studies Logic.
+: attends lectures.
+: submits assignments.
+Some students study AI and Logic.Some students attend lectures but do not submit assignments.Some students study AI but neither study Logic nor attend lectures.All the conditions must be satisfied by the same individual.The lecture explicitly discusses inclusive OR. Consider:Meaning:Some student studies Logic OR AI. Inclusive OR allows three possibilities:
+The student studies Logic only.
+The student studies AI only.
+The student studies both.
+If we wanted exclusive OR, the lecture gives:The additional condition excludes students who study both.Suppose:
+: x is a student.
+: y is a teacher.
+: y helps x.
+Every student is helped by a teacher.Every student must have at least one teacher who helps them.A teacher helps every student.Here, one particular teacher helps every student. Notice that the predicate argument order is independent of quantifier order.The predicate is , because the teacher is the one helping the student.Every student is helped by at least one teacher.There is a teacher who helps every student.Every student helps at least one student.Some student is helped by every teacher.These expressions require special attention. Let:
+: x is a student.
+: x studies Logic.
+: x passes.
+Not every student studies Logic.Equivalent to:There is at least one student who does not study Logic.Only students who study Logic pass.This means that passing requires being a student and studying Logic.Every student fails unless they study Logic.Assuming failing means not passing:A student who does not study Logic must not pass.The lecture provides these expressions:Source: Lecture 10, PDF pages 40–53.Logical equivalence means that two expressions have the same truth value under every interpretation. The lecture introduces several equivalences that allow us to transform Predicate Logic expressions without changing their meaning.The two fundamental rules:The lecture also gives the equivalent reversed forms:For example:All students passed. This is equivalent to:No student failed to pass. The lecture assumes that every student either passed or failed.Quantifiers of the SAME type can be swapped. For universal quantifiers:For existential quantifiers:Why? Because: requires every possible pair to satisfy the predicate. requires at least one pair to satisfy the predicate.
+Changing the order does not change these requirements. However, mixed quantifiers cannot generally be swapped.For example:is not generally equivalent to:The first allows a different for each . The second requires one common .This is a particularly important table from the lecture. Two valid distribution rules:Universal over AND:Existential over OR:However, the other two combinations are NOT generally equivalent.The lecture provides a useful example. Domain: Students.
+: x passed Math.
+: x passed Physics.
+Case 1: Existential with ANDConsider:This requires ONE student to have passed both subjects. Nobody did.Therefore:Now consider:
+Ahmed satisfies .
+Sara satisfies .
+Therefore:The expressions differ because the two existential quantifiers can have different witnesses.Case 2: Universal with ORConsider:Every student passed at least one subject. Therefore:Now:This requires everyone to have passed Math OR everyone to have passed Physics. Neither condition holds.Therefore:Again, the expressions are not equivalent.The lecture asks us to compare four pairs.Statement:Every student who studies Logic passes. Let:
+: student.
+: studies Logic.
+: passes.
+A. Translate into FOL.B. Negate the formula.C. Simplify the negation.Quantifier Negation:Negation of implication:D. Express the negation in English.Some student studies Logic but does not pass.E. Is the following equivalent to the original statement?"No student studies Logic and does not pass." Translate:Apply Quantifier Negation:Apply De Morgan's Law:Rearrange:Apply Material Implication:YES. It is logically equivalent to the original statement.Source: Lecture 10, PDF pages 54–61.We now move from transforming logical expressions to constructing formal proofs. A Rule of Inference is a permitted reasoning step that allows us to derive a new statement from existing statements.Lecture 10 emphasizes that the propositional inference rules still apply:
+Modus Ponens (MP).
+Modus Tollens (MT).
+Hypothetical Syllogism (HS).
+Disjunctive Syllogism (DS).
+Simplification.
+Conjunction.
+Predicate Logic adds rules specifically for quantified statements. The two new rules introduced are:
+Universal Instantiation (UI).
+Existential Generalization (EG).
+Before understanding these rules, distinguish between variables and individual constants.Variable:Can represent different individuals in the domain.Individual constant:Names one particular individual. For example:The formula:states that every individual in the domain satisfies . Therefore, it must also hold for Ahmed:This is the foundation of Universal Instantiation.Universal Instantiation allows us to move from a statement about every object to a statement about one particular object.General rule:Here, is an individual constant representing a particular object in the domain.Suppose we know:All students pass. Ahmed is a student.Can we conclude that Ahmed passes? Yes.The universal statement applies to every student, so it must apply to Ahmed too.Given:Goal:Where:
+: x is a student.
+: x passes.
+: Ahmed.
+Proof:Let's understand the reasoning:
+Step 1 says all students pass.
+Step 2 establishes that Ahmed is a student.
+Step 3 applies the universal rule specifically to Ahmed.
+Step 4 uses Modus Ponens to establish that Ahmed passes.
+The proof combines a Predicate Logic rule with a propositional inference rule.Existential Generalization allows us to move from a statement about a particular individual to an existential statement.General rule:If we know that a particular individual satisfies a property, then at least one individual in the domain satisfies that property.Suppose:Ahmed is a student who studies Logic. Then we can conclude:Some student studies Logic. Why?Because Ahmed is an existing example satisfying both conditions.Given:Goal:Proof:The individual constant is replaced by the existentially quantified variable .A useful way to remember them:
+UI selects a particular individual from a universal statement.
+EG generalizes a known particular individual into an existential statement.
+The lecture highlights four important cases.Case 1INVALIDAhmed passed does not mean everyone passed.Case 2VALID — UIIf everyone passed, Ahmed passed.Case 3INVALIDSomeone passed, but we do not know that the person was Ahmed.Case 4VALID — EGAhmed passed, so at least one person passed.Source: Lecture 10, PDF pages 62–66.Formal proofs often require several inference rules working together. The important thing is to understand why each rule is used at each step.Premises:Goal:Step 1: Apply UI to the first premise.Step 2: Apply UI to the second premise.Step 3: Use Modus Ponens.We know:And:Therefore:Step 4: Use Modus Ponens again.We know:And:Therefore:Complete proof:Premises:Goal:Step 1: Apply UI.Step 2: Apply Modus Tollens.We have:And:Therefore:Step 3: Apply Existential Generalization.Complete proof:Given:Goal:First, extract the individual statements from the conjunction:Using Simplification (Simp). Then apply UI:Using MP:Now combine:Using Conjunction (Conj). Finally, apply EG:Complete proof:Given:Goal:Step 1: Apply UI to both universal premises.Step 2: Apply MT to the first implication.Since:We obtain:Step 3: Apply MT to the second implication.Since:We obtain:Step 4: Apply EG.The complete proof:Given:Goal:Step 1: Apply Disjunctive Syllogism.We know:And:Therefore:Step 2: Apply UI.From the first universal premise:From the second universal premise:Step 3: Apply Hypothetical Syllogism.Therefore:Step 4: Apply MP.We know:And:Therefore:Step 5: Apply EG.The conclusion is established.Given:Goal:First, use Simplification:Then UI:Use MP twice:Combine:Finally:This is one of the most important warnings in the lecture. Consider:Can we conclude:No. Why?Because and may refer to different individuals. The first statement tells us:
+Individual satisfies .
+Individual satisfies .
+It does NOT establish that one individual satisfies both predicates. The lecture demonstrates an invalid proof:Step 7 is INVALIDWe cannot use EG to replace two different individual constants with one shared variable. What CAN we conclude?From:We can derive:From:We can derive:Then:This is valid. The distinction is:requires the SAME individual to satisfy both properties. Whereas:allows different individuals.Source: Lecture 10, PDF pages 64–78.Memorize these two rules:For nested quantifiers, switch every quantifier while preserving variable order.Remember that mixed quantifier order matters.These are the distinctions that deserve particular attention when solving the lecture exercises. SAT vs Tautology: A formula can be SAT without being a tautology. Validity testing: Always negate the conclusion when constructing the SAT test formula. CNF: Remember that CNF is an AND of OR-clauses. Resolution: You must have complementary literals. Two identical literals cannot be resolved. Resolution Refutation: An incomplete attempt that does not derive the empty clause does not establish SAT. Universal restriction: Use implication when restricting a universal statement to a subset. Existential restriction: Use conjunction when requiring one individual to satisfy multiple conditions. Quantifier negation: Switch the quantifier AND negate its scope. Nested quantifiers: and generally have different meanings. Different witnesses: Two existential statements do not guarantee that the same individual satisfies both predicates. Universal Instantiation: You can derive a particular instance from a universal statement, not the other way around. Existential Generalization: You can generalize a particular individual into an existential statement, but you cannot combine facts about different individuals as though they referred to the same individual. Lecture 9: Foundations
+Propositional Satisfiability (SAT/UNSAT)
+Testing argument validity
+Conjunctive Normal Form (CNF)
+Resolution and Resolution Refutation
+Introduction to First-Order Logic
+Predicates, constants, variables, domains and quantifiers
+Lecture 10: Advanced Predicate Logic
+Negating quantified statements
+Nested quantifiers and their order
+Relation tables and countermodels
+Complex English-to-FOL translation
+Logical equivalences
+Universal Instantiation and Existential Generalization
+Combining inference rules in formal proofs
+Based on the learning outcomes and the worked exercises in the two lectures, I recommend mastering these areas in this order:Lecture 9 — AI311_Lecture9.pdfCovered the complete lecture, including SAT, CNF, resolution, validity testing, Predicate Logic and categorical forms.Lecture 10 — AI311_Lecture10.pdfCovered the complete lecture, including quantifier negation, nested quantifiers, countermodels, translation, equivalences and formal proofs.My recommendation: Before attempting advanced exercises, make sure you can independently perform three things: convert a formula into CNF, negate a nested quantified statement, and construct a formal proof using UI and EG. These three skills connect a large portion of the material in both lectures.]]></description><link>lecture-9-,-10.html</link><guid isPermaLink="false">Faculty Content/First Term in The Third Year/Introduction TO Logic/Lecture 9 , 10.md</guid><pubDate>Sun, 13 Dec 2026 19:03:29 GMT</pubDate></item></channel></rss>
